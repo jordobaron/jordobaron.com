@@ -22,8 +22,9 @@ const { id, title, meta, closable = true, width = 460, flush = false, class: cla
 <dialog
   id={id}
   aria-label={title}
+  tabindex="-1"
   class:list={[
-    "m-auto max-w-[calc(100%-48px)] max-h-[calc(100%-48px)] p-0 rounded-none text-ink-1",
+    "m-auto max-w-[calc(100%-48px)] max-h-[calc(100%-48px)] p-0 rounded-none text-ink-1 outline-none",
     "bg-paper-0 border-2 border-ink-0 shadow-key-lg",
     "backdrop:bg-[rgba(20,18,15,0.55)]",
     className,
@@ -67,7 +68,11 @@ const { id, title, meta, closable = true, width = 460, flush = false, class: cla
     const opener = target.closest<HTMLElement>("[data-dialog-open]");
     if (opener) {
       const dialog = document.getElementById(opener.dataset.dialogOpen!) as HTMLDialogElement | null;
-      dialog?.showModal();
+      if (!dialog) return;
+      dialog.showModal();
+      // showModal() lands focus on the first control (the ✕), which paints a focus ring on touch devices.
+      // Park focus on the panel itself instead; Tab still reaches the controls.
+      dialog.focus();
       return;
     }
     if (target.closest("[data-dialog-close]")) target.closest("dialog")?.close();
