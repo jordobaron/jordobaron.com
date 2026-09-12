@@ -68,11 +68,9 @@ const { id, title, meta, closable = true, width = 460, flush = false, class: cla
     const opener = target.closest<HTMLElement>("[data-dialog-open]");
     if (opener) {
       const dialog = document.getElementById(opener.dataset.dialogOpen!) as HTMLDialogElement | null;
-      if (!dialog) return;
-      dialog.showModal();
-      // showModal() lands focus on the first control (the ✕), which paints a focus ring on touch devices.
-      // Park focus on the panel itself instead; Tab still reaches the controls.
-      dialog.focus();
+      dialog?.showModal();
+      // Park focus on the panel, not the first control — avoids a focus ring on the ✕ on touch devices.
+      dialog?.focus();
       return;
     }
     if (target.closest("[data-dialog-close]")) target.closest("dialog")?.close();
