@@ -1,0 +1,44 @@
+---
+/** Radio group rendered as a labelled bank of selector jewels. */
+import type { HTMLAttributes } from "astro/types";
+
+interface Option {
+  value: string;
+  label: string;
+}
+
+interface Props extends HTMLAttributes<"fieldset"> {
+  name: string;
+  options: Option[];
+  /** Initially selected value. */
+  value?: string;
+  label?: string;
+  direction?: "column" | "row";
+}
+
+const { name, options, value, label, direction = "column", disabled, class: className, ...rest } = Astro.props;
+---
+
+<fieldset class:list={["border-0 m-0 p-0 min-w-0", className]} disabled={disabled} {...rest}>
+  {label && <legend class="jb-label text-ink-2 mb-2 p-0">{label}</legend>}
+  <div class:list={["flex", direction === "row" ? "flex-row gap-5" : "flex-col gap-2"]}>
+    {
+      options.map((o) => (
+        <label class="flex gap-2 items-center cursor-pointer has-[:disabled]:cursor-not-allowed">
+          <input type="radio" name={name} value={o.value} checked={value === o.value} class="peer sr-only" />
+          <span
+            aria-hidden="true"
+            class:list={[
+              "inline-flex items-center justify-center size-4 rounded-full shrink-0",
+              "bg-paper-0 border border-ink-0 shadow-bezel-sunken",
+              "before:size-2 before:rounded-full before:bg-atomic-orange before:hidden peer-checked:before:block",
+              "peer-focus-visible:ring-1 peer-focus-visible:ring-atomic-orange",
+              "peer-disabled:bg-paper-2 peer-disabled:border-enamel-2",
+            ]}
+          />
+          <span class="text-sm leading-body text-ink-1 peer-disabled:text-ink-3">{o.label}</span>
+        </label>
+      ))
+    }
+  </div>
+</fieldset>

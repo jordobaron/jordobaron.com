@@ -1,0 +1,52 @@
+---
+/** Index tag: hairline lozenge for taxonomy and filters. Renders an anchor when `href` is set. */
+import type { HTMLAttributes } from "astro/types";
+
+interface Props extends HTMLAttributes<"span"> {
+  selected?: boolean;
+  href?: string;
+  /** Show a remove control; clicking it removes the tag from the document. */
+  removable?: boolean;
+}
+
+const { selected = false, href, removable = false, class: className, ...rest } = Astro.props;
+const Element = href ? "a" : "span";
+---
+
+<Element
+  href={href}
+  class:list={[
+    "inline-flex items-center gap-1.5 h-[22px] px-2 border no-underline",
+    "font-mono text-2xs leading-snug uppercase tracking-[0.06em]",
+    "transition-colors duration-[120ms] ease-mech",
+    selected ? "bg-ink-0 text-paper-0 border-ink-0 hover:text-paper-0" : "bg-transparent text-ink-2 border-enamel-2",
+    href && !selected && "hover:text-ink-0 hover:border-ink-0",
+    href ? "cursor-pointer" : "cursor-default",
+    className,
+  ]}
+  {...rest}
+>
+  <slot />
+  {
+    removable && (
+      <button
+        type="button"
+        aria-label="Remove"
+        data-tag-remove
+        class="cursor-pointer font-mono leading-none text-inherit bg-transparent border-0 p-0"
+      >
+        ×
+      </button>
+    )
+  }
+</Element>
+
+<script>
+  document.addEventListener("click", (e) => {
+    const btn = (e.target as HTMLElement).closest("[data-tag-remove]");
+    if (!btn) return;
+    e.preventDefault();
+    e.stopPropagation();
+    btn.parentElement?.remove();
+  });
+</script>

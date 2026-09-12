@@ -1,0 +1,219 @@
+@import "tailwindcss";
+
+/* ------------------------------------------------------------------------
+   Jordan Baron Atomic Design — tokens (rev 4), night-shift console only.
+   Primitives live on :root; the @theme blocks below expose them to Tailwind.
+   ------------------------------------------------------------------------ */
+
+:root {
+  /* Paper & ink — paper is chassis, ink is lamp-lit lettering */
+  --paper-0: #111111;
+  --paper-1: #0a0a0a;
+  --paper-2: #181818;
+  --paper-3: #262626;
+  --ink-0: #f2f2f0;
+  --ink-1: #d8d8d4;
+  --ink-2: #9c9c98;
+  --ink-3: #8f8f8b;
+
+  /* Enamel: control-panel metal & plastic */
+  --enamel-0: #3a3a38;
+  --enamel-1: #2a2a28;
+  --enamel-2: #202020;
+  --enamel-3: #151515;
+
+  /* Atomic accents */
+  --atomic-orange: #f26430;
+  --atomic-orange-dark: #c84c20;
+  --turquoise: #3fb3a8;
+  --turquoise-dark: #2c8c83;
+  --mustard: #edb94a;
+  --mustard-dark: #c4922c;
+  --ibm-blue: #6aa0dd;
+  --ibm-blue-dark: #4a7cb4;
+  --coral: #ef8e75;
+  --mint: #a9d7c2;
+
+  /* Signal: lamps & status */
+  --signal-red: #e04b3a;
+  --signal-amber: #edb94a;
+  --signal-green: #55b265;
+  --signal-blue: #6aa0dd;
+  --lamp-off: #3a3a38;
+
+  /* Readout window */
+  --surface-readout: #171a16;
+  --readout-ink: #7ce07c;
+  --readout-ink-amber: #f0b429;
+
+  /* Elevation: hard offset shadows and two-tone bezels */
+  --hard-key: 2px 2px 0 0 rgba(0, 0, 0, 0.85);
+  --hard-key-lg: 4px 4px 0 0 rgba(0, 0, 0, 0.85);
+  --hard-key-accent: 3px 3px 0 0 var(--atomic-orange);
+  --hard-press: 1px 1px 0 0 rgba(0, 0, 0, 0.85);
+  --bezel-raised: inset 1px 1px 0 var(--enamel-0), inset -1px -1px 0 #0d0c0b;
+  --bezel-sunken: inset 1px 1px 0 #0d0c0b, inset -1px -1px 0 var(--enamel-0);
+  --bezel-readout: inset 0 0 0 1px #000, inset 0 2px 6px rgba(0, 0, 0, 0.8);
+  --glow-lamp: 0 0 6px 1px currentColor;
+
+  /* Lucide glyphs ship black; invert them to ink. */
+  --icon-invert: 1;
+}
+
+/* Static tokens: type, tracking, motion. */
+@theme {
+  --font-*: initial;
+  --font-display: "Jost", ui-sans-serif, system-ui, sans-serif;
+  --font-sans: "IBM Plex Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, "Courier New", monospace;
+
+  /* 1.25 minor third off 16px, whole pixels only */
+  --text-*: initial;
+  --text-2xs: 11px;
+  --text-2xs--line-height: 1;
+  --text-xs: 12px;
+  --text-xs--line-height: 1.3;
+  --text-sm: 14px;
+  --text-sm--line-height: 1.55;
+  --text-md: 16px;
+  --text-md--line-height: 1.55;
+  --text-lg: 20px;
+  --text-lg--line-height: 1.3;
+  --text-xl: 25px;
+  --text-xl--line-height: 1.2;
+  --text-2xl: 31px;
+  --text-2xl--line-height: 1.3;
+  --text-3xl: 39px;
+  --text-3xl--line-height: 1.12;
+  --text-4xl: 49px;
+  --text-4xl--line-height: 1.12;
+  --text-5xl: 61px;
+  --text-5xl--line-height: 1.12;
+  --text-6xl: 76px;
+  --text-6xl--line-height: 1.12;
+
+  --leading-flat: 1;
+  --leading-tight: 1.12;
+  --leading-snug: 1.3;
+  --leading-body: 1.55;
+  --leading-loose: 1.7;
+
+  --tracking-display: -0.02em;
+  --tracking-label: 0.12em;
+  --tracking-wide: 0.2em;
+
+  /* Site content column */
+  --container-site: 720px;
+
+  --ease-mech: cubic-bezier(0.2, 0.9, 0.3, 1);
+  --ease-step: steps(4, end);
+
+  --animate-lamp-blink: jb-lamp-blink 1s linear infinite;
+  @keyframes jb-lamp-blink {
+    0%, 49% { opacity: 1; }
+    50%, 100% { opacity: 0.25; }
+  }
+}
+
+/* Theme-following tokens: inlined so they resolve against the active theme. */
+@theme inline {
+  --color-*: initial;
+  --color-paper-0: var(--paper-0);
+  --color-paper-1: var(--paper-1);
+  --color-paper-2: var(--paper-2);
+  --color-paper-3: var(--paper-3);
+  --color-ink-0: var(--ink-0);
+  --color-ink-1: var(--ink-1);
+  --color-ink-2: var(--ink-2);
+  --color-ink-3: var(--ink-3);
+  --color-enamel-0: var(--enamel-0);
+  --color-enamel-1: var(--enamel-1);
+  --color-enamel-2: var(--enamel-2);
+  --color-enamel-3: var(--enamel-3);
+  --color-atomic-orange: var(--atomic-orange);
+  --color-atomic-orange-dark: var(--atomic-orange-dark);
+  --color-turquoise: var(--turquoise);
+  --color-turquoise-dark: var(--turquoise-dark);
+  --color-mustard: var(--mustard);
+  --color-mustard-dark: var(--mustard-dark);
+  --color-ibm-blue: var(--ibm-blue);
+  --color-ibm-blue-dark: var(--ibm-blue-dark);
+  --color-coral: var(--coral);
+  --color-mint: var(--mint);
+  --color-signal-red: var(--signal-red);
+  --color-signal-amber: var(--signal-amber);
+  --color-signal-green: var(--signal-green);
+  --color-signal-blue: var(--signal-blue);
+  --color-lamp-off: var(--lamp-off);
+  --color-readout: var(--surface-readout);
+  --color-readout-ink: var(--readout-ink);
+  --color-readout-amber: var(--readout-ink-amber);
+
+  --shadow-*: initial;
+  --shadow-key: var(--hard-key);
+  --shadow-key-lg: var(--hard-key-lg);
+  --shadow-key-accent: var(--hard-key-accent);
+  --shadow-press: var(--hard-press);
+  --shadow-bezel-raised: var(--bezel-raised);
+  --shadow-bezel-sunken: var(--bezel-sunken);
+  --shadow-readout: var(--bezel-readout);
+  --shadow-glow-lamp: var(--glow-lamp);
+  --shadow-lamp-on: var(--glow-lamp), var(--bezel-raised);
+  --shadow-focus: inset 0 0 0 1px var(--atomic-orange);
+}
+
+@layer base {
+  html {
+    -webkit-text-size-adjust: 100%;
+  }
+  body {
+    background: var(--paper-1);
+    color: var(--ink-1);
+    font-family: var(--font-sans);
+    font-size: var(--text-md);
+    line-height: var(--leading-body);
+    text-wrap: pretty;
+  }
+  h1, h2, h3, h4 {
+    color: var(--ink-0);
+    font-family: var(--font-display);
+    letter-spacing: var(--tracking-display);
+  }
+  a {
+    color: var(--ink-0);
+    text-decoration: underline;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 3px;
+  }
+  a:hover {
+    color: var(--atomic-orange);
+  }
+  code, kbd, samp {
+    font-family: var(--font-mono);
+    font-size: var(--text-sm);
+    line-height: var(--leading-snug);
+  }
+  hr {
+    border-top: 1px solid var(--ink-1);
+  }
+  ::selection {
+    background: var(--mustard);
+    color: var(--ink-0);
+  }
+}
+
+/* Uppercase mono panel label — headers, badges, captions, legends. */
+@utility jb-label {
+  font-family: var(--font-mono);
+  font-size: var(--text-2xs);
+  font-weight: 500;
+  line-height: 1;
+  letter-spacing: var(--tracking-label);
+  text-transform: uppercase;
+}
+
+/* 3px dotted halftone. */
+@utility jb-grain {
+  background-image: radial-gradient(var(--paper-3) 0.5px, transparent 0.5px);
+  background-size: 3px 3px;
+}

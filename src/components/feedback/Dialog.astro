@@ -1,0 +1,77 @@
+---
+/** Modal instrument panel with a Panel-style ruled title bar and right-aligned action bank.
+    Built on the native <dialog>. Open it from any element with `data-dialog-open="<id>"`;
+    any element inside with `data-dialog-close` closes it. Slot `actions` renders the footer bank. */
+import type { HTMLAttributes } from "astro/types";
+
+interface Props extends HTMLAttributes<"dialog"> {
+  id: string;
+  title: string;
+  meta?: string;
+  /** Show the ✕ close control in the title bar. */
+  closable?: boolean;
+  /** Panel width in px, or "auto" to size to the content. */
+  width?: number | "auto";
+  /** Drop the body padding — for plates and other edge-to-edge content. */
+  flush?: boolean;
+}
+
+const { id, title, meta, closable = true, width = 460, flush = false, class: className, ...rest } = Astro.props;
+---
+
+<dialog
+  id={id}
+  aria-label={title}
+  class:list={[
+    "m-auto max-w-[calc(100%-48px)] max-h-[calc(100%-48px)] p-0 rounded-none text-ink-1",
+    "bg-paper-0 border-2 border-ink-0 shadow-key-lg",
+    "backdrop:bg-[rgba(20,18,15,0.55)]",
+    className,
+  ]}
+  style={width === "auto" ? undefined : `width:${width}px`}
+  {...rest}
+>
+  <header class="flex items-center justify-between gap-3 px-3 py-2 bg-paper-2 text-ink-0 border-b-2 border-ink-0">
+    <span class="font-mono font-semibold text-xs leading-none uppercase tracking-label">{title}</span>
+    <span class="flex items-center gap-3">
+      {meta && <span class="font-mono text-2xs leading-snug text-ink-2">{meta}</span>}
+      {
+        closable && (
+          <button
+            type="button"
+            aria-label="Close"
+            data-dialog-close
+            class="cursor-pointer bg-transparent border-0 p-0 text-inherit font-mono font-bold text-sm leading-none outline-none focus-visible:inset-ring-1 focus-visible:inset-ring-atomic-orange"
+          >
+            ✕
+          </button>
+        )
+      }
+    </span>
+  </header>
+  <div class:list={["text-sm leading-body", !flush && "p-5"]}>
+    <slot />
+  </div>
+  {
+    Astro.slots.has("actions") && (
+      <footer class="flex justify-end gap-2 p-3 border-t border-ink-0 bg-paper-2">
+        <slot name="actions" />
+      </footer>
+    )
+  }
+</dialog>
+
+<script>
+  document.addEventListener("click", (e) => {
+    const target = e.target as HTMLElement;
+    const opener = target.closest<HTMLElement>("[data-dialog-open]");
+    if (opener) {
+      const dialog = document.getElementById(opener.dataset.dialogOpen!) as HTMLDialogElement | null;
+      dialog?.showModal();
+      return;
+    }
+    if (target.closest("[data-dialog-close]")) target.closest("dialog")?.close();
+    // A click on the <dialog> element itself (not its content) is a click on the scrim.
+    if (target instanceof HTMLDialogElement) target.close();
+  });
+</script>

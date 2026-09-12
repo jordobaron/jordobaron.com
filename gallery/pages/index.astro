@@ -1,0 +1,213 @@
+---
+/** Design-system gallery: every component in every variant.
+    Not a site route — built locally into .components/ via `pnpm components`. */
+import Layout from "../../src/layouts/Layout.astro";
+import Button from "../../src/components/core/Button.astro";
+import IconButton from "../../src/components/core/IconButton.astro";
+import Panel from "../../src/components/core/Panel.astro";
+import Badge from "../../src/components/core/Badge.astro";
+import Tag from "../../src/components/core/Tag.astro";
+import Lamp from "../../src/components/core/Lamp.astro";
+import Readout from "../../src/components/core/Readout.astro";
+import Icon from "../../src/components/core/Icon.astro";
+import Input from "../../src/components/forms/Input.astro";
+import Select from "../../src/components/forms/Select.astro";
+import Checkbox from "../../src/components/forms/Checkbox.astro";
+import Radio from "../../src/components/forms/Radio.astro";
+import Switch from "../../src/components/forms/Switch.astro";
+import Tabs from "../../src/components/navigation/Tabs.astro";
+import Dialog from "../../src/components/feedback/Dialog.astro";
+import Toast from "../../src/components/feedback/Toast.astro";
+import Tooltip from "../../src/components/feedback/Tooltip.astro";
+import LightboxImage from "../../src/components/site/LightboxImage.astro";
+import me from "../../src/assets/ME.jpg";
+---
+
+<Layout title="Components">
+  <div class="max-w-[1240px] mx-auto px-5 grid gap-14">
+    <section class="grid gap-4">
+      <h2 class="font-display font-medium text-2xl leading-snug">Core</h2>
+
+      <Panel title="Button" meta="5 variants · 3 sizes">
+        <div class="flex flex-wrap items-center gap-3">
+          <Button>Execute</Button>
+          <Button variant="secondary">Cancel</Button>
+          <Button variant="tertiary">Confirm</Button>
+          <Button variant="ghost">Dismiss</Button>
+          <Button variant="danger">Purge</Button>
+          <Button disabled>Locked</Button>
+        </div>
+        <div class="flex flex-wrap items-center gap-3 mt-4">
+          <Button size="sm">Small</Button>
+          <Button size="md">Medium</Button>
+          <Button size="lg">Large</Button>
+          <Button variant="secondary" href="/">
+            <Icon slot="icon" name="arrow-right" size={14} />
+            Open index
+          </Button>
+        </div>
+      </Panel>
+
+      <Panel title="Icon button" meta="3 sizes · latched state">
+        <div class="flex flex-wrap items-center gap-3">
+          <IconButton label="Search" size="sm"><Icon name="search" size={14} /></IconButton>
+          <IconButton label="Search"><Icon name="search" /></IconButton>
+          <IconButton label="Search" size="lg"><Icon name="search" size={20} /></IconButton>
+          <IconButton label="Grid view" active><Icon name="layout-grid" tone="paper" /></IconButton>
+          <IconButton label="Settings" variant="ghost"><Icon name="settings" /></IconButton>
+          <IconButton label="Locked" disabled><Icon name="lock" /></IconButton>
+        </div>
+      </Panel>
+
+      <div class="grid gap-4 md:grid-cols-3">
+        <Panel title="Panel" meta="Rev 4">
+          <p class="text-sm">Paper face, ruled header, mono meta. The only card in the system.</p>
+          <span slot="footer">Sheet 1 of 1</span>
+        </Panel>
+        <Panel title="Sunken" tone="sunken" dense>
+          <p class="text-sm">Dense body padding on a recessed field.</p>
+        </Panel>
+        <Panel title="Chassis" tone="chassis" meta="REC 0041">
+          <p class="text-sm">Enamel face for hardware-adjacent surfaces.</p>
+        </Panel>
+      </div>
+
+      <Panel title="Badge · Tag" meta="6 tones">
+        <div class="flex flex-wrap items-center gap-2">
+          <Badge>Neutral</Badge>
+          <Badge tone="ok">Ok</Badge>
+          <Badge tone="warn">Warn</Badge>
+          <Badge tone="error">Error</Badge>
+          <Badge tone="info">Info</Badge>
+          <Badge tone="accent">Accent</Badge>
+        </div>
+        <div class="flex flex-wrap items-center gap-2 mt-4">
+          <Tag>Astro</Tag>
+          <Tag selected>Tailwind</Tag>
+          <Tag href="/">Linked</Tag>
+          <Tag removable>Removable</Tag>
+        </div>
+      </Panel>
+
+      <Panel title="Lamp bank" meta="1s blink">
+        <div class="flex flex-wrap items-center gap-6">
+          <Lamp on color="green" label="Power" />
+          <Lamp on color="amber" label="Standby" blink />
+          <Lamp on color="red" label="Fault" />
+          <Lamp on color="blue" label="Link" />
+          <Lamp color="green" label="Tape" />
+          <Lamp on color="white" size={16} />
+        </div>
+      </Panel>
+
+      <Panel title="Readout" meta="phosphor · 3 sizes">
+        <div class="grid gap-4 sm:grid-cols-3">
+          <Readout label="Pressure" value="12.70" unit="mm" size="sm" />
+          <Readout label="Uptime" value="214" unit="h" />
+          <Readout label="Count" value="0041" phosphor="amber" size="lg" align="left" />
+        </div>
+      </Panel>
+    </section>
+
+    <section class="grid gap-4">
+      <h2 class="font-display font-medium text-2xl leading-snug">Forms</h2>
+      <Panel title="Fields" meta="Input · Select">
+        <div class="grid gap-4 sm:grid-cols-2">
+          <Input label="Record" prefix="REC" placeholder="0041" hint="Zero-padded to four digits" />
+          <Input label="Width" unit="mm" value="12.70" />
+          <Input label="Operator" error="Field is required" />
+          <Input label="Locked" value="Read only" disabled />
+          <Select label="Sort by">
+            <option>Record number</option>
+            <option>Revision</option>
+            <option>Timestamp</option>
+          </Select>
+          <Select label="Disabled" disabled>
+            <option>Unavailable</option>
+          </Select>
+        </div>
+      </Panel>
+      <Panel title="Selectors" meta="Checkbox · Radio · Switch">
+        <div class="grid gap-6 sm:grid-cols-3">
+          <div class="grid gap-3">
+            <Checkbox label="Include drafts" hint="Adds 12 records" checked />
+            <Checkbox label="Include archived" />
+            <Checkbox label="Locked" disabled />
+          </div>
+          <Radio
+            name="feed"
+            label="Feed"
+            value="tape"
+            options={[
+              { value: "tape", label: "Paper tape" },
+              { value: "card", label: "Punch card" },
+              { value: "drum", label: "Drum" },
+            ]}
+          />
+          <div class="grid gap-3">
+            <Switch label="Night shift" checked />
+            <Switch label="Auto-advance" />
+            <Switch label="Locked" disabled />
+          </div>
+        </div>
+      </Panel>
+    </section>
+
+    <section class="grid gap-4">
+      <h2 class="font-display font-medium text-2xl leading-snug">Navigation</h2>
+      <Panel title="Tabs" meta="counts in every tab">
+        <Tabs
+          items={[
+            { value: "all", label: "All", count: 41 },
+            { value: "open", label: "Open", count: 12 },
+            { value: "closed", label: "Closed", count: 29 },
+          ]}
+        >
+          <Badge slot="right" tone="info">Sorted by rec</Badge>
+        </Tabs>
+        <div class="mt-4">
+          <Tabs
+            items={[
+              { value: "home", label: "Home", href: "/" },
+              { value: "reading", label: "Reading", href: "#" },
+              { value: "photos", label: "Photos", href: "#" },
+            ]}
+            value="photos"
+          />
+        </div>
+      </Panel>
+    </section>
+
+    <section class="grid gap-4">
+      <h2 class="font-display font-medium text-2xl leading-snug">Feedback</h2>
+      <Panel title="Toast" meta="4 tones">
+        <div class="grid gap-3 sm:grid-cols-2">
+          <Toast tone="info" timestamp="14:22:07" message="Index rebuilt" detail="41 records re-sorted by record number." />
+          <Toast tone="ok" timestamp="14:22:09" message="Saved" dismissible />
+          <Toast tone="warn" timestamp="14:22:11" message="Tape low" detail="Replies within two working days." />
+          <Toast tone="error" timestamp="14:22:12" message="Write failed" detail="The operation cannot be undone." dismissible />
+        </div>
+      </Panel>
+      <Panel title="Tooltip · Dialog">
+        <div class="flex flex-wrap items-center gap-6">
+          <Tooltip label="Opens the work index">
+            <Button variant="secondary">Hover me</Button>
+          </Tooltip>
+          <Tooltip label="Right flag" placement="right">
+            <IconButton label="Info"><Icon name="info" /></IconButton>
+          </Tooltip>
+          <Button data-dialog-open="purge-dialog" variant="danger">Open dialog</Button>
+        </div>
+      </Panel>
+      <Panel title="Lightbox image" meta="click to enlarge">
+        <LightboxImage src={me} alt="Jordan holding his cat Lacy" caption="Jordan + Lacy" width={480} class="max-w-[240px]" />
+      </Panel>
+    </section>
+  </div>
+
+  <Dialog id="purge-dialog" title="Purge revisions" meta="REC 0041">
+    <p>This removes 41 revisions from the index. The operation cannot be undone.</p>
+    <Button slot="actions" variant="secondary" data-dialog-close>Cancel</Button>
+    <Button slot="actions" variant="danger" data-dialog-close>Purge</Button>
+  </Dialog>
+</Layout>

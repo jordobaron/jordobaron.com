@@ -1,0 +1,70 @@
+---
+/** Ruled tab strip — file-drawer tabs sitting on a 2px baseline.
+    Items with `href` render as links (selected when `value` matches); otherwise they are buttons
+    that toggle `aria-selected` on click and emit a `jb-tabs:change` event with the chosen value.
+    Slot `right` sits at the far end of the strip. */
+import type { HTMLAttributes } from "astro/types";
+
+interface Item {
+  value: string;
+  label: string;
+  count?: number;
+  href?: string;
+}
+
+interface Props extends HTMLAttributes<"div"> {
+  items: Item[];
+  /** Selected value; defaults to the first item. */
+  value?: string;
+}
+
+const { items, value = items[0]?.value, class: className, ...rest } = Astro.props;
+---
+
+<div class:list={["flex items-end justify-between gap-4 border-b-2 border-ink-0", className]} data-tabs {...rest}>
+  <div role="tablist" class="flex gap-0.5">
+    {
+      items.map((it) => {
+        const Element = it.href ? "a" : "button";
+        const on = it.value === value;
+        return (
+          <Element
+            role="tab"
+            href={it.href}
+            type={it.href ? undefined : "button"}
+            aria-selected={on ? "true" : "false"}
+            data-value={it.value}
+            class:list={[
+              "inline-flex items-center h-7 px-4 border border-b-0 border-ink-0 rounded-none no-underline cursor-pointer outline-none",
+              "jb-label font-semibold bg-paper-2 text-ink-2 hover:text-ink-0",
+              "transition-colors duration-[120ms] ease-mech",
+              "aria-selected:bg-ink-0 aria-selected:text-paper-0 aria-selected:hover:text-paper-0",
+              "focus-visible:inset-ring-1 focus-visible:inset-ring-atomic-orange",
+            ]}
+          >
+            {it.label}
+            {it.count !== undefined && <span class="opacity-65 ml-1.5">{it.count}</span>}
+          </Element>
+        );
+      })
+    }
+  </div>
+  {
+    Astro.slots.has("right") && (
+      <div class="pb-1">
+        <slot name="right" />
+      </div>
+    )
+  }
+</div>
+
+<script>
+  document.addEventListener("click", (e) => {
+    const tab = (e.target as HTMLElement).closest<HTMLElement>("button[role=tab][data-value]");
+    if (!tab) return;
+    const strip = tab.closest<HTMLElement>("[data-tabs]");
+    if (!strip) return;
+    for (const t of strip.querySelectorAll("[role=tab]")) t.setAttribute("aria-selected", String(t === tab));
+    strip.dispatchEvent(new CustomEvent("jb-tabs:change", { bubbles: true, detail: { value: tab.dataset.value } }));
+  });
+</script>

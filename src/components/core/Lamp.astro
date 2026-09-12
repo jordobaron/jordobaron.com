@@ -1,0 +1,39 @@
+---
+/** Indicator lamp — jewel bezel with glow when lit. Unlit lamps stay visible. */
+import type { HTMLAttributes } from "astro/types";
+
+type Color = "red" | "amber" | "green" | "blue" | "white";
+
+interface Props extends HTMLAttributes<"span"> {
+  on?: boolean;
+  color?: Color;
+  label?: string;
+  /** Jewel diameter in px. */
+  size?: number;
+  /** Blink at exactly 1s while lit. */
+  blink?: boolean;
+}
+
+const { on = false, color = "green", label, size = 12, blink = false, class: className, ...rest } = Astro.props;
+
+const COLORS: Record<Color, string> = {
+  red: "bg-signal-red text-signal-red",
+  amber: "bg-signal-amber text-signal-amber",
+  green: "bg-signal-green text-signal-green",
+  blue: "bg-signal-blue text-signal-blue",
+  white: "bg-[#F3EFE2] text-[#F3EFE2]",
+};
+---
+
+<span class:list={["inline-flex items-center gap-2", className]} {...rest}>
+  <span
+    aria-hidden="true"
+    class:list={[
+      "shrink-0 rounded-full border border-ink-0",
+      on ? [COLORS[color], "shadow-lamp-on"] : "bg-lamp-off shadow-bezel-sunken",
+      on && blink && "animate-lamp-blink",
+    ]}
+    style={`width:${size}px;height:${size}px`}
+  ></span>
+  {label && <span class:list={["jb-label", on ? "text-ink-0" : "text-ink-3"]}>{label}</span>}
+</span>

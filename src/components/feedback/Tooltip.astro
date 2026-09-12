@@ -1,0 +1,35 @@
+---
+/** Hard-edged annotation flag shown on hover/focus of the wrapped element. */
+import type { HTMLAttributes } from "astro/types";
+
+type Placement = "top" | "bottom" | "left" | "right";
+
+interface Props extends HTMLAttributes<"span"> {
+  label: string;
+  placement?: Placement;
+}
+
+const { label, placement = "top", class: className, ...rest } = Astro.props;
+
+const PLACEMENT: Record<Placement, string> = {
+  top: "left-0 bottom-[calc(100%+6px)]",
+  bottom: "left-0 top-[calc(100%+6px)]",
+  left: "right-[calc(100%+6px)] top-1/2 -translate-y-1/2",
+  right: "left-[calc(100%+6px)] top-1/2 -translate-y-1/2",
+};
+---
+
+<span class:list={["group relative inline-flex", className]} {...rest}>
+  <slot />
+  <span
+    role="tooltip"
+    class:list={[
+      "absolute z-20 whitespace-nowrap px-2 py-1 bg-ink-0 text-paper-0 border border-ink-0",
+      "font-mono text-2xs leading-snug tracking-[0.04em]",
+      "invisible group-hover:visible group-focus-within:visible",
+      PLACEMENT[placement],
+    ]}
+  >
+    {label}
+  </span>
+</span>

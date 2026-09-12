@@ -1,0 +1,33 @@
+---
+/** Square ink checkbox with stamped ✕ mark. */
+import type { HTMLAttributes } from "astro/types";
+
+interface Props extends HTMLAttributes<"input"> {
+  label: string;
+  hint?: string;
+}
+
+const { label, hint, class: className, ...rest } = Astro.props;
+---
+
+<label class:list={["flex gap-2 items-start cursor-pointer has-[:disabled]:cursor-not-allowed", className]}>
+  <input type="checkbox" class="peer sr-only" {...rest} />
+  <span
+    aria-hidden="true"
+    class:list={[
+      "inline-flex items-center justify-center size-4 mt-px shrink-0 select-none",
+      "bg-paper-0 border border-ink-0 shadow-bezel-sunken",
+      "font-mono font-bold text-[11px] leading-none text-transparent",
+      "transition-colors duration-[120ms] ease-mech",
+      "peer-checked:bg-ink-0 peer-checked:text-paper-0 peer-checked:shadow-none",
+      "peer-focus-visible:inset-ring-1 peer-focus-visible:inset-ring-atomic-orange",
+      "peer-disabled:bg-paper-2 peer-disabled:border-enamel-2",
+    ]}
+  >
+    ✕
+  </span>
+  <span class="peer-disabled:text-ink-3 text-ink-1">
+    <span class="block text-sm leading-body">{label}</span>
+    {hint && <span class="block font-mono text-2xs leading-snug text-ink-3">{hint}</span>}
+  </span>
+</label>

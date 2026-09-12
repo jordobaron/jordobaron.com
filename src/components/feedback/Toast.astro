@@ -1,0 +1,65 @@
+---
+/** Teleprinter-style notice strip: lamp, timestamp, message, dismiss. */
+import type { HTMLAttributes } from "astro/types";
+
+type Tone = "info" | "ok" | "warn" | "error";
+
+interface Props extends HTMLAttributes<"div"> {
+  tone?: Tone;
+  /** 24-hour timestamp, e.g. "14:22:07". */
+  timestamp?: string;
+  message: string;
+  detail?: string;
+  dismissible?: boolean;
+}
+
+const { tone = "info", timestamp, message, detail, dismissible = false, class: className, ...rest } = Astro.props;
+
+const TONES: Record<Tone, { edge: string; lamp: string }> = {
+  info: { edge: "border-l-ibm-blue", lamp: "bg-ibm-blue text-ibm-blue" },
+  ok: { edge: "border-l-signal-green", lamp: "bg-signal-green text-signal-green" },
+  warn: { edge: "border-l-signal-amber", lamp: "bg-signal-amber text-signal-amber" },
+  error: { edge: "border-l-signal-red", lamp: "bg-signal-red text-signal-red" },
+};
+---
+
+<div
+  role="status"
+  class:list={[
+    "flex items-start gap-3 min-w-[280px] px-3 py-2 bg-paper-0 border border-ink-0 border-l-4 shadow-key",
+    TONES[tone].edge,
+    className,
+  ]}
+  {...rest}
+>
+  <span
+    aria-hidden="true"
+    class:list={["size-2.5 mt-1 shrink-0 rounded-full border border-ink-0 shadow-glow-lamp", TONES[tone].lamp]}
+  ></span>
+  <span class="flex-1 min-w-0">
+    <span class="flex gap-2 items-baseline">
+      {timestamp && <span class="font-mono text-2xs leading-snug text-ink-3">{timestamp}</span>}
+      <span class="font-mono font-semibold text-xs leading-snug uppercase tracking-[0.04em] text-ink-0">{message}</span>
+    </span>
+    {detail && <span class="block mt-1 text-xs leading-body text-ink-2">{detail}</span>}
+  </span>
+  {
+    dismissible && (
+      <button
+        type="button"
+        aria-label="Dismiss"
+        data-toast-dismiss
+        class="cursor-pointer bg-transparent border-0 p-0 font-mono text-sm leading-snug text-ink-2 outline-none focus-visible:inset-ring-1 focus-visible:inset-ring-atomic-orange"
+      >
+        ✕
+      </button>
+    )
+  }
+</div>
+
+<script>
+  document.addEventListener("click", (e) => {
+    const btn = (e.target as HTMLElement).closest("[data-toast-dismiss]");
+    btn?.closest("[role=status]")?.remove();
+  });
+</script>

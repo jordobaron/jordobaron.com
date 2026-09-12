@@ -1,0 +1,44 @@
+---
+/** Sunken CRT/nixie window for numeric or terse machine output. */
+import type { HTMLAttributes } from "astro/types";
+
+type Size = "sm" | "md" | "lg";
+
+interface Props extends HTMLAttributes<"div"> {
+  value: string | number;
+  unit?: string;
+  label?: string;
+  phosphor?: "green" | "amber";
+  align?: "left" | "right";
+  size?: Size;
+}
+
+const {
+  value,
+  unit,
+  label,
+  phosphor = "green",
+  align = "right",
+  size = "md",
+  class: className,
+  ...rest
+} = Astro.props;
+
+const ink = phosphor === "amber" ? "text-readout-amber" : "text-readout-ink";
+const SIZES: Record<Size, string> = { sm: "text-sm", md: "text-lg", lg: "text-2xl" };
+---
+
+<div class={className} {...rest}>
+  {label && <div class="jb-label text-ink-2 mb-1">{label}</div>}
+  <div
+    class:list={[
+      "flex items-baseline gap-1.5 bg-readout px-3 py-1.5 border border-ink-0 shadow-readout",
+      align === "right" ? "justify-end" : "justify-start",
+    ]}
+  >
+    <span class:list={["font-mono font-medium leading-none tabular-nums tracking-[0.04em]", SIZES[size], ink]}>
+      {value}
+    </span>
+    {unit && <span class:list={["jb-label font-normal opacity-70", ink]}>{unit}</span>}
+  </div>
+</div>

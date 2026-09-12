@@ -1,0 +1,31 @@
+---
+/** Lucide static glyph rendered as an <img>. Flagged substitution — no brand icon set was supplied.
+    Glyphs ship black and are inverted to ink via --icon-invert; tone="paper" flips them back for ink/accent fields.
+    Swap BASE for a local icons directory when real glyphs exist. */
+import type { HTMLAttributes } from "astro/types";
+
+interface Props extends Omit<HTMLAttributes<"img">, "src" | "width" | "height"> {
+  /** Lucide icon name, e.g. "arrow-right". */
+  name: string;
+  size?: number;
+  tone?: "ink" | "paper";
+  title?: string;
+}
+
+const BASE = "https://unpkg.com/lucide-static@0.445.0/icons/";
+const { name, size = 16, tone = "ink", title, class: className, ...rest } = Astro.props;
+---
+
+<img
+  src={`${BASE}${name}.svg`}
+  width={size}
+  height={size}
+  alt={title ?? ""}
+  title={title}
+  class:list={[
+    "inline-block shrink-0",
+    tone === "paper" ? "[filter:invert(calc(1-var(--icon-invert)))]" : "[filter:invert(var(--icon-invert))]",
+    className,
+  ]}
+  {...rest}
+/>

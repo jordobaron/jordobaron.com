@@ -1,0 +1,53 @@
+---
+import Layout from "../layouts/Layout.astro";
+import LightboxImage from "../components/site/LightboxImage.astro";
+import me from "../assets/ME.jpg";
+
+const LINKS = [
+  ["GitHub", "https://github.com/jordanbaron"],
+  ["Twitter", "https://x.com/jordobaro"],
+  ["LinkedIn", "https://linkedin.com/in/jordanmbaron"],
+  ["Email", "mailto:hey@jordobaron.com"],
+] as const;
+---
+
+<Layout>
+  <div class="max-w-site mx-auto px-4">
+    <p class="text-md leading-body text-ink-1">
+      I'm Jordan. Stuff to know about me:
+      <ul class="list-disc list-inside ml-3">
+        <li>Self taught programmer since age 11</li>
+        <li>Live in Virginia</li>
+        <li>Retrocomputing enjoyer</li>
+        <li>Primate lover</li>
+      </ul>
+    </p>
+    <p class="mt-4 text-md leading-body text-ink-1">
+      I'm building:
+      <ul class="list-disc list-inside ml-3">
+        <li><a href="https://reveriereader.com/" target="_blank">Reverie</a>, a quiet reading app</li>
+        <li>Live in Virginia</li>
+        <li>Retrocomputing enjoyer</li>
+        <li>Primate lover</li>
+      </ul>
+    </p>
+    <p class="mt-4 text-md leading-body text-ink-1">
+      You can find me on:
+      <ul class="list-disc list-inside ml-3">
+        {
+          LINKS.map(([name, href]) => (
+            <li>
+              <a href={href} target="_blank" rel="noreferrer" class="text-md leading-body">
+                {name}
+              </a>
+            </li>
+          ))
+        }
+      </ul>
+    </p>
+    <p class="mt-10 text-sm leading-body text-ink-2">Here's a picture of me with my cat Lacy. We have the same smile.</p>
+    <div class="mt-3">
+      <LightboxImage src={me} alt="Jordan holding his cat Lacy, both smiling" caption="Jordan + Lacy" class="max-w-105" />
+    </div>
+  </div>
+</Layout>

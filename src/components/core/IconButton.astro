@@ -1,0 +1,47 @@
+---
+/** Square glyph-only control, sized to the 4px lattice. */
+import type { HTMLAttributes } from "astro/types";
+
+type Size = "sm" | "md" | "lg";
+type Variant = "secondary" | "ghost";
+
+interface Props extends HTMLAttributes<"button"> {
+  /** Accessible name; also used as the tooltip title. */
+  label: string;
+  size?: Size;
+  variant?: Variant;
+  /** Latched state — solid ink inversion. */
+  active?: boolean;
+}
+
+const { label, size = "md", variant = "secondary", active = false, class: className, ...rest } = Astro.props;
+
+const SIZES: Record<Size, string> = { sm: "size-6", md: "size-8", lg: "size-10" };
+---
+
+<button
+  type="button"
+  aria-label={label}
+  title={label}
+  aria-pressed={active ? "true" : undefined}
+  class:list={[
+    "inline-flex items-center justify-center p-0 border rounded-none cursor-pointer outline-none",
+    "transition-[background-color,transform,box-shadow] duration-[120ms] ease-mech",
+    "focus-visible:inset-ring-1 focus-visible:inset-ring-atomic-orange",
+    "disabled:bg-paper-2 disabled:text-ink-3 disabled:border-enamel-2 disabled:shadow-none disabled:translate-none disabled:cursor-not-allowed",
+    SIZES[size],
+    active
+      ? "bg-ink-0 text-paper-0 border-ink-0 shadow-press translate-px"
+      : [
+          "text-ink-1 hover:bg-paper-2 active:translate-px active:duration-[70ms]",
+          variant === "ghost"
+            ? "bg-transparent border-transparent shadow-none hover:border-ink-0"
+            : "bg-paper-0 border-ink-0 shadow-key active:shadow-press",
+        ],
+    variant === "ghost" && active && "shadow-none",
+    className,
+  ]}
+  {...rest}
+>
+  <slot />
+</button>
