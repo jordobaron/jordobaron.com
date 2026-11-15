@@ -11,6 +11,10 @@
 }
 
 @layer base {
+  html {
+    @apply overflow-x-clip;
+  }
+
   body {
     @apply flex min-h-dvh flex-col overflow-x-clip bg-neutral-950 text-neutral-300 antialiased;
   }
