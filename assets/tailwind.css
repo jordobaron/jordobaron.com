@@ -12,7 +12,7 @@
 
 @layer base {
   body {
-    @apply flex min-h-dvh flex-col bg-neutral-950 text-neutral-300 antialiased;
+    @apply flex min-h-dvh flex-col overflow-x-clip bg-neutral-950 text-neutral-300 antialiased;
   }
 
   h1 {

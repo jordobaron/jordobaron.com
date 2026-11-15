@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 204 256" width="204" height="256">
+  <defs>
+    <g id="rosette">
+      <circle cx="-3.2" r="3.2"/>
+      <circle cx="3.2" r="3.2"/>
+      <circle cy="-3.2" r="3.2"/>
+      <circle cy="3.2" r="3.2"/>
+      <circle r="2.56" fill="#7a1f1a"/>
+    </g>
+  </defs>
+  <path d="M2,254 L2,96 A140,140 0 0 1 102,16 A140,140 0 0 1 202,96 L202,254 Z M14,242 L14,104 A128,128 0 0 1 102,28 A128,128 0 0 1 190,104 L190,242 Z" fill="#1b2747" fill-rule="evenodd"/>
+  <path d="M2,254 L2,96 A140,140 0 0 1 102,16 A140,140 0 0 1 202,96 L202,254 Z" fill="none" stroke="#c9a24a" stroke-width="2.2"/>
+  <path d="M14,242 L14,104 A128,128 0 0 1 102,28 A128,128 0 0 1 190,104 L190,242 Z" fill="none" stroke="#c9a24a" stroke-width="2"/>
+  <path d="M8,248 L8,100 A134,134 0 0 1 102,22 A134,134 0 0 1 196,100 L196,248 Z" fill="none" stroke="#e6c877" stroke-width="2.6" stroke-linecap="round" stroke-dasharray="0 7"/>
+  <path d="M102,1 L106,8 L102,15 L98,8 Z" fill="#e6c877" stroke="#c9a24a" stroke-width="0.6"/>
+  <circle cx="102" cy="8" r="1.6" fill="#7a1f1a"/>
+  <g fill="#e6c877">
+    <use href="#rosette" x="8" y="100"/>
+    <use href="#rosette" x="196" y="100"/>
+    <use href="#rosette" x="8" y="248"/>
+    <use href="#rosette" x="196" y="248"/>
+  </g>
+</svg>

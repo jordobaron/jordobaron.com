@@ -1,1 +1,9 @@
-<span tabindex="0" role="img" aria-label="{{ $1 }} the cat" title="{{ $1 }}" style="--photo: url({{ $2 }})" class="relative mx-0.5 inline-block size-[1.45em] cursor-zoom-in rounded-full border border-neutral-700 bg-neutral-800 bg-(image:--photo) bg-cover bg-center align-[-0.35em] outline-none focus-visible:ring-2 focus-visible:ring-neutral-100 after:pointer-events-none after:absolute after:bottom-[calc(100%+0.625rem)] after:left-1/2 after:z-10 after:size-45 after:origin-bottom after:-translate-x-1/2 after:translate-y-1.5 after:scale-60 after:rounded-2xl after:border after:border-neutral-700 after:bg-(image:--photo) after:bg-cover after:bg-center after:opacity-0 after:shadow-2xl after:transition after:duration-200 after:ease-out hover:after:translate-y-0 hover:after:scale-100 hover:after:opacity-100 focus-visible:after:translate-y-0 focus-visible:after:scale-100 focus-visible:after:opacity-100"></span>
+<span tabindex="0" role="img" aria-label="{{ $1 }} the cat" title="{{ $1 }}" style="background-image: url({{ $2 }})" class="group relative mx-0.5 inline-block size-[1.45em] cursor-zoom-in rounded-full border border-neutral-700 bg-neutral-800 bg-cover bg-center align-[-0.35em] outline-none focus-visible:ring-2 focus-visible:ring-neutral-100">
+  <svg viewBox="0 0 204 256" aria-hidden="true" class="pointer-events-none absolute bottom-[calc(100%+0.5rem)] left-1/2 z-10 h-64 w-51 origin-bottom -translate-x-1/2 translate-y-2 scale-60 opacity-0 drop-shadow-[0_10px_24px_rgb(0_0_0/0.75)] transition duration-200 ease-out group-hover:translate-y-0 group-hover:scale-100 group-hover:opacity-100 group-focus-visible:translate-y-0 group-focus-visible:scale-100 group-focus-visible:opacity-100">
+    <clipPath id="arch-{{ $1 }}">
+      <path d="M14,242 L14,104 A128,128 0 0 1 102,28 A128,128 0 0 1 190,104 L190,242 Z"/>
+    </clipPath>
+    <image href="{{ $2 }}" x="14" y="28" width="176" height="214" preserveAspectRatio="xMidYMid slice" clip-path="url(#arch-{{ $1 }})"/>
+    <image href="/images/arch-frame.svg" width="204" height="256"/>
+  </svg>
+</span>
