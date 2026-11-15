@@ -1,0 +1,39 @@
+@import "tailwindcss" source(none);
+@plugin "@tailwindcss/typography";
+
+@source "../src";
+@source "../templates";
+@source "../components";
+
+@theme {
+  --font-sans: "IBM Plex Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-serif: "EB Garamond", ui-serif, Georgia, serif;
+}
+
+@layer base {
+  body {
+    @apply flex min-h-dvh flex-col bg-neutral-950 text-neutral-300 antialiased;
+  }
+
+  h1 {
+    @apply font-serif text-4xl/tight font-medium text-neutral-100 text-shadow-lg/80 sm:text-5xl/tight;
+  }
+}
+
+@layer components {
+  .markdown {
+    @apply prose prose-lg prose-neutral prose-invert max-w-none
+      prose-headings:font-serif prose-headings:font-medium
+      prose-a:font-normal prose-a:decoration-1 prose-a:underline-offset-4 prose-a:hover:decoration-2;
+  }
+
+  .post-list {
+    & > p {
+      @apply border-t border-neutral-800 py-5 text-base text-neutral-400;
+    }
+
+    & a {
+      @apply block font-serif text-2xl/snug text-neutral-100 underline-offset-4 hover:underline;
+    }
+  }
+}

@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="{{ .Lang }}">
+<head>
+  {{ head }}
+  <title>{{ .Title }} · Jordan Baron</title>
+  {{ .MetaTags }}
+</head>
+<body>
+  {{ site-nav }}
+  {{ tapestry "h-[clamp(130px,18vw,170px)]" }}
+  <main class="relative mx-auto -mt-13 w-full max-w-2xl flex-1 px-6 pb-12">
+    <article>
+      <header class="mb-8">
+        <h1>{{ .Title }}</h1>
+        <p class="mt-2 text-neutral-400">{{ .Date }}</p>
+      </header>
+      <div class="markdown">
+        {{ .Content }}
+      </div>
+    </article>
+    <a href="/writings/" class="mt-6 inline-block text-neutral-400 hover:text-neutral-100">&larr; all writings</a>
+  </main>
+  {{ site-footer }}
+</body>
+</html>
