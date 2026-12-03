@@ -1,9 +1,5 @@
-@import "tailwindcss" source(none);
+@import "tailwindcss";
 @plugin "@tailwindcss/typography";
-
-@source "../src";
-@source "../templates";
-@source "../components";
 
 @theme {
   --font-sans: "IBM Plex Sans", ui-sans-serif, system-ui, sans-serif;

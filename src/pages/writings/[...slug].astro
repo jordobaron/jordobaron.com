@@ -1,0 +1,39 @@
+---
+import { getCollection, render } from 'astro:content';
+import Layout from '../../layouts/Layout.astro';
+
+export async function getStaticPaths() {
+  const posts = await getCollection('writings', ({ data }) => !data.draft);
+  return posts.map((post) => ({
+    params: { slug: post.id },
+    props: { post },
+  }));
+}
+
+const { post } = Astro.props;
+const { Content } = await render(post);
+
+const formattedDate = post.data.date.toLocaleDateString('en-US', {
+  year: 'numeric',
+  month: 'long',
+  day: 'numeric',
+  timeZone: 'UTC',
+});
+---
+
+<Layout
+  title={post.data.title}
+  description={post.data.description}
+  ogType="article"
+>
+  <article>
+    <header class="mb-8">
+      <h1>{post.data.title}</h1>
+      <p class="mt-2 text-neutral-400">{formattedDate}</p>
+    </header>
+    <div class="markdown">
+      <Content />
+    </div>
+  </article>
+  <a href="/writings/" class="mt-6 inline-block text-neutral-400 hover:text-neutral-100">&larr; all writings</a>
+</Layout>

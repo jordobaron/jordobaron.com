@@ -1,0 +1,71 @@
+---
+interface Props {
+  name: string;
+  src: string;
+}
+
+const { name, src } = Astro.props;
+const clipId = `arch-${name}`;
+---
+
+<span
+  data-cat
+  tabindex="0"
+  role="img"
+  aria-label={`${name} the cat`}
+  title={name}
+  style={`background-image: url(${src})`}
+  class="group relative mx-0.5 inline-block size-[1.45em] cursor-zoom-in rounded-full border border-neutral-700 bg-neutral-800 bg-cover bg-center align-[-0.35em] outline-none [-webkit-tap-highlight-color:transparent] focus-visible:ring-2 focus-visible:ring-neutral-100"
+>
+  <svg
+    viewBox="0 0 204 256"
+    aria-hidden="true"
+    class="pointer-events-none absolute bottom-[calc(100%+0.5rem)] left-[calc(50%+var(--dx,0px))] z-10 h-64 w-51 origin-[calc(50%-var(--dx,0px))_100%] -translate-x-1/2 translate-y-2 scale-60 opacity-0 drop-shadow-[0_10px_24px_rgb(0_0_0/0.75)] transition duration-200 ease-out group-hover:translate-y-0 group-hover:scale-100 group-hover:opacity-100 group-focus:translate-y-0 group-focus:scale-100 group-focus:opacity-100 group-data-below:top-[calc(100%+0.5rem)] group-data-below:bottom-auto group-data-below:origin-[calc(50%-var(--dx,0px))_0]"
+  >
+    <clipPath id={clipId}>
+      <path d="M14,242 L14,104 A128,128 0 0 1 102,28 A128,128 0 0 1 190,104 L190,242 Z" />
+    </clipPath>
+    <image href={src} x="14" y="28" width="176" height="214" preserveAspectRatio="xMidYMid slice" clip-path={`url(#${clipId})`} />
+    <image href="/images/arch-frame.svg" width="204" height="256" />
+  </svg>
+</span>
+
+<script>
+  const gap = 8;
+  const margin = 8;
+
+  function place(cat: HTMLElement) {
+    const popup = cat.querySelector("svg");
+    if (!popup) return;
+    const style = getComputedStyle(popup);
+    const width = parseFloat(style.width);
+    const height = parseFloat(style.height);
+    const dot = cat.getBoundingClientRect();
+
+    const center = dot.left + dot.width / 2;
+    const viewport = document.documentElement.clientWidth;
+    const clamped = Math.min(Math.max(center, margin + width / 2), viewport - margin - width / 2);
+    cat.style.setProperty("--dx", `${clamped - center}px`);
+
+    const roomAbove = dot.top - gap - margin;
+    const roomBelow = innerHeight - dot.bottom - gap - margin;
+    cat.toggleAttribute("data-below", roomAbove < height && roomBelow > roomAbove);
+  }
+
+  for (const cat of document.querySelectorAll<HTMLElement>("[data-cat]")) {
+    cat.addEventListener("pointerenter", () => place(cat));
+    cat.addEventListener("focus", () => place(cat));
+  }
+
+  document.addEventListener("pointerdown", (event) => {
+    const open = document.activeElement;
+    if (
+      open instanceof HTMLElement &&
+      open.matches("[data-cat]") &&
+      event.target instanceof Node &&
+      !open.contains(event.target)
+    ) {
+      open.blur();
+    }
+  });
+</script>

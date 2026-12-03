@@ -1,24 +1,16 @@
-FROM nimlang/nim:2.4.0 AS build
+FROM node:22-alpine AS build
 
-ARG TAILWIND_VERSION=4.3.5
-ARG TARGETARCH
-
-RUN apt-get update \
- && apt-get install -y --no-install-recommends git curl ca-certificates \
- && rm -rf /var/lib/apt/lists/*
-
-RUN case "$TARGETARCH" in arm64) arch=arm64 ;; *) arch=x64 ;; esac \
- && curl -fsSL -o /usr/local/bin/tailwindcss \
-    "https://github.com/tailwindlabs/tailwindcss/releases/download/v${TAILWIND_VERSION}/tailwindcss-linux-${arch}" \
- && chmod +x /usr/local/bin/tailwindcss
-
-ENV PATH="/root/.nimble/bin:${PATH}"
-RUN nimble install -y hunim@0.6.0
+ENV PNPM_HOME="/pnpm"
+ENV PATH="$PNPM_HOME:$PATH"
+RUN corepack enable
 
 WORKDIR /site
+COPY package.json pnpm-lock.yaml ./
+RUN pnpm install --frozen-lockfile
+
 COPY . .
-RUN nimble site
+RUN pnpm build
 
 FROM nginx:1.27-alpine
 COPY nginx.conf /etc/nginx/conf.d/default.conf
-COPY --from=build /site/public /usr/share/nginx/html
+COPY --from=build /site/dist /usr/share/nginx/html
